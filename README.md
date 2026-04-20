@@ -1,0 +1,126 @@
+# StudyHub
+
+StudyHub is a React + Vite application for planning country allocation and selecting study sites for a clinical trial scenario.
+
+The app has two main workflows:
+
+- Country Allocation: review country-level metrics, adjust constraints, and calculate allocation outcomes.
+- Site Selection: search and filter sites by country, inspect ranked site cards, and view locations on an interactive map.
+
+## Features
+
+### Country Page (`/country`)
+
+- Scenario highlights for recruitment rate, countries, sites, patients, and LPFV month.
+- Editable allocation constraints:
+	- Max sites
+	- Min patients per country
+- AG Grid powered country table with:
+	- custom sortable headers
+	- pinned rows
+	- row highlighting
+	- delete country action
+	- quick navigation to country-specific site view
+- Allocation calculations derived from recruitment rates, startup months, and patient counts.
+
+### Site Page (`/site?country=<name>`)
+
+- Country-aware site browser driven by query params.
+- Search by site name/city/state.
+- Bookmarked-only toggle filter.
+- Ranked site list cards (bookmarked + score sorting).
+- Map/List display mode toggle.
+- Interactive map rendering via Highcharts map + OpenStreetMap tiled layer.
+
+## Tech Stack
+
+- React 19
+- Vite 8
+- React Router 7
+- AG Grid Community + React wrapper
+- Highcharts + highcharts-react-official
+- react-icons
+- react-country-flag
+
+## Data and State
+
+- Data source is local JSON in `src/data/`:
+	- `countries.json`
+	- `sites.json`
+- Services return cloned dataset objects:
+	- `src/services/countryService.js`
+	- `src/services/siteService.js`
+- State is handled with custom React hooks:
+	- `src/store/useCountryStore.js`
+	- `src/store/useSiteStore.js`
+
+## Routes
+
+- `/` redirects to `/country`
+- `/country` country allocation workspace
+- `/site` site selection workspace (expects optional `country` search param)
+
+## Project Structure
+
+```text
+src/
+	app/
+		country/
+			page.jsx
+			components/CountryTable.jsx
+		site/
+			page.jsx
+			components/{SiteCard,SiteList,SiteMap}.jsx
+	components/
+		Common/{Button,Card,Table}.jsx
+		Layout/AppLayout.jsx
+	data/{countries.json,sites.json}
+	services/{countryService,siteService}.js
+	store/{useCountryStore,useSiteStore}.js
+	utils/{helpers,mapData}.js
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- npm 9+
+
+### Install
+
+```bash
+npm install
+```
+
+If dependency resolution fails in your environment, use:
+
+```bash
+npm install --legacy-peer-deps
+```
+
+### Run Development Server
+
+```bash
+npm run dev
+```
+
+Open the local URL shown by Vite (typically `http://localhost:5173`).
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+### Preview Production Build
+
+```bash
+npm run preview
+```
+
+### Lint
+
+```bash
+npm run lint
+```
