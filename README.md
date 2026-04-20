@@ -14,7 +14,7 @@ The app has two main workflows:
 - Scenario highlights for recruitment rate, countries, sites, patients, and LPFV month.
 - Editable allocation constraints:
 	- Max sites
-	- Min patients per country
+	- Min patients per country  
 - AG Grid powered country table with:
 	- custom sortable headers
 	- pinned rows
@@ -59,6 +59,28 @@ The app has two main workflows:
 - `/` redirects to `/country`
 - `/country` country allocation workspace
 - `/site` site selection workspace (expects optional `country` search param)
+
+## Screenshots
+
+### App Preview
+
+![StudyHub App Preview](src/assets/hero.png)
+
+### Country Allocation
+
+![Country Allocation](public/country-allocation.png)
+
+### Country Table Actions
+
+![Country Table Actions](public/country-table-actions.png)
+
+### Site Selection Map View
+
+![Site Selection Map View](public/site-selection-map.png)
+
+### Site Selection List View
+
+![Site Selection List View](public/site-selection-list.png)
 
 ## Project Structure
 
