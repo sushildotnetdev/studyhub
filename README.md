@@ -62,10 +62,6 @@ The app has two main workflows:
 
 ## Screenshots
 
-### App Preview
-
-![StudyHub App Preview](src/assets/hero.png)
-
 ### Country Allocation
 
 ![Country Allocation](public/country-allocation.png)
@@ -86,21 +82,60 @@ The app has two main workflows:
 
 ```text
 src/
+	main.jsx                      # app entry point
+	App.jsx                       # router setup
+	App.css                       # app-level styles
+	index.css                     # global styles
+
 	app/
 		country/
-			page.jsx
-			components/CountryTable.jsx
+			page.jsx                  # country allocation screen
+			components/
+				CountryTable.jsx        # AG Grid country table
+
 		site/
-			page.jsx
-			components/{SiteCard,SiteList,SiteMap}.jsx
+			page.jsx                  # site selection screen
+			components/
+				SiteCard.jsx            # individual site card
+				SiteList.jsx            # site list wrapper
+				SiteMap.jsx             # Highcharts map view
+
 	components/
-		Common/{Button,Card,Table}.jsx
-		Layout/AppLayout.jsx
-	data/{countries.json,sites.json}
-	services/{countryService,siteService}.js
-	store/{useCountryStore,useSiteStore}.js
-	utils/{helpers,mapData}.js
+		Common/
+			Button.jsx                # shared button component
+			Card.jsx                  # shared card component
+			Table.jsx                 # shared table component
+		Layout/
+			AppLayout.jsx             # sidebar + main layout shell
+
+	data/
+		countries.json              # mock country dataset
+		sites.json                  # mock site dataset
+
+	services/
+		countryService.js           # country data access layer
+		siteService.js              # site data access layer
+
+	store/
+		useCountryStore.js          # country page state and calculations
+		useSiteStore.js             # site page state and filters
+
+	utils/
+		helpers.js                  # shared utility helpers
+		mapData.js                  # map-related helper data
+
+	assets/
+		hero.png                    # README/app preview asset
 ```
+
+### Structure Overview
+
+- `app/` contains feature-level pages and feature-specific components.
+- `components/` contains reusable UI and layout building blocks.
+- `data/` stores local mock JSON used by the app.
+- `services/` abstracts reading and cloning mock data.
+- `store/` contains custom hooks for page-level state and derived data.
+- `utils/` contains shared helper functions and map-related utilities.
 
 ## Getting Started
 
